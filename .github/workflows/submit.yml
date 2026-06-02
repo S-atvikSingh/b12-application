@@ -9,6 +9,9 @@ jobs:
   submit-payload:
     runs-on: ubuntu-latest
 
+    env:
+          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+          
     steps:
       # Check out the repository code so the runner can access submit.py
       - name: Checkout Repository
@@ -18,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-level: '3.11'
+          python-version: '3.11'
 
       # Run the submission script
       - name: Execute Submission Script
